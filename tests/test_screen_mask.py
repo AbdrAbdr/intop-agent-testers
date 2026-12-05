@@ -62,6 +62,17 @@ class IOSMask(unittest.TestCase):
         self.assertEqual(img.getpixel((50, 220)), WHITE)
 
 
+    def test_app_container_matching_a_secret_piece_does_not_blacken_the_screen(self):   # stand 05.12: label "Summio"
+        img = self.run_mask([("Application", FAKE[:6], "", {"x": 0, "y": 0, "width": 390, "height": 844}),
+                             ("Button", "Continue", "", {"x": 10, "y": 700, "width": 370, "height": 50})])
+        self.assertEqual(img.getpixel((50, 100)), WHITE)
+        self.assertEqual(img.getpixel((50, 720)), WHITE)
+
+    def test_big_field_is_still_painted(self):
+        img = self.run_mask([("TextField", "Notes", "", {"x": 0, "y": 0, "width": 390, "height": 800})])
+        self.assertEqual(img.getpixel((50, 100)), BLACK)
+
+
 class AndroidMask(unittest.TestCase):
     ns = load("scripts/android/screen.py")
 

@@ -60,7 +60,11 @@ def mask(img, els, scale, secrets=None):
         text = label + " " + value
         # Single-line inputs (TextField, SecureTextField) always. A UITextView reports TextArea whether it is editable or not
         # (unhyphenated labels are UITextViews), so TextArea is painted only by the secret text match, like any element.
-        if "Field" in kind or _redact(text) != text:
+        # A text match never paints a screen-wide container (Application, Window, or anything over half the screen): its
+        # label is the app name, and a 5-char piece of a secret matching it blackened every frame (stand 05.12, run
+        # 47486060924, Summio). The fields and labels inside it are painted on their own.
+        big = kind in ("Application", "Window") or f.get("width", 0) * f.get("height", 0) * scale * scale > W * H / 2
+        if "Field" in kind or (not big and _redact(text) != text):
             x, y, w, h = (f.get(k, 0) * scale for k in ("x", "y", "width", "height"))
             box = [max(0, x), max(0, y), min(W, x + w), min(H, y + h)]
             if box[0] < box[2] and box[1] < box[3]:
