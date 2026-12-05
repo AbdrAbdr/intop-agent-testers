@@ -20,11 +20,17 @@ _SECRETS = sorted({v for k, v in os.environ.items() if k.startswith("QA_") and v
 def _redact(text):
     # Mask every piece of a secret (5+ chars), not only the whole value: a password typed into the e-mail field
     # arrives glued to the address and cut at the print width, so a whole-value match misses it (stand 28.11, run 46129410596).
+    # A piece that lies wholly inside the app's own name (APP_ID's last part, e.g. "summio") or a word in
+    # STAND_PUBLIC_WORDS is public, not secret: masking it blackened every "Summio" title and onboarding slide
+    # (stand 05.12, runs 47493278187 / 47496631173). Longer pieces that reach past the public word are still masked.
+    public = [w.lower() for w in [os.environ.get("APP_ID", "").rsplit(".", 1)[-1]] + os.environ.get("STAND_PUBLIC_WORDS", "").split(",")
+              if len(w) >= 5]
     for v in _SECRETS:
         for size in range(len(v), min(len(v), 5) - 1, -1):
             for i in range(len(v) - size + 1):
-                if v[i:i + size] in text:
-                    text = text.replace(v[i:i + size], "•••")
+                piece = v[i:i + size]
+                if piece in text and not any(piece.lower() in w for w in public):
+                    text = text.replace(piece, "•••")
     return text
 
 

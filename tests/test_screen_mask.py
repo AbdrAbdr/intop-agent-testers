@@ -73,6 +73,20 @@ class IOSMask(unittest.TestCase):
         self.assertEqual(img.getpixel((50, 100)), BLACK)
 
 
+    def test_piece_inside_the_app_name_is_public(self):   # stand 05.12: every "Summio" title was blackened
+        os.environ["APP_ID"] = "org.example.synthetic"
+        try:
+            redact = self.ns["_redact"]
+            self.assertEqual(redact("Welcome to synthetic"), "Welcome to synthetic")   # the app name stays
+            self.assertNotIn("Zq7-s", redact("typed Zq7-synthetic"))                  # past it: still masked
+            img = self.run_mask([("StaticText", "Welcome to synthetic", "", {"x": 10, "y": 100, "width": 200, "height": 20}),
+                                 ("StaticText", "Zq7-synth", "", {"x": 10, "y": 300, "width": 200, "height": 20})])
+            self.assertEqual(img.getpixel((50, 110)), WHITE)
+            self.assertEqual(img.getpixel((50, 310)), BLACK)
+        finally:
+            os.environ.pop("APP_ID", None)
+
+
 class AndroidMask(unittest.TestCase):
     ns = load("scripts/android/screen.py")
 
