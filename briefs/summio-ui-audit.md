@@ -9,7 +9,8 @@ sections first and follow them.
 
 ## Sign in (test account only)
 - If the app shows onboarding, go through it (skip optional steps when possible).
-- On the sign-in screen choose sign-in with e-mail. Tap the e-mail field, then run
+- On the sign-in screen choose sign-in with e-mail (iOS: tap the small "QA: email login" text button under
+  "Continue with Apple"; it opens a sheet with E-mail and Password fields and a "Sign in" button). Tap the e-mail field, then run
   `python3 scripts/android/type_secret.py QA_SUMMIO_EMAIL` (iOS: `scripts/ios/type_secret.py`).
   Tap the password field and run the same with `QA_SUMMIO_PASSWORD`.
 - Never type any other e-mail or password, never create an account, never use Google or Apple sign-in.
