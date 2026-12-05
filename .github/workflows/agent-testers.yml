@@ -277,6 +277,8 @@ jobs:
           RECORD_VIDEO: ${{ inputs.record_video }}
           QA_FOOD_OWNER_EMAIL: ${{ secrets.QA_FOOD_OWNER_EMAIL }}
           QA_FOOD_OWNER_PASSWORD: ${{ secrets.QA_FOOD_OWNER_PASSWORD }}
+          QA_SUMMIO_EMAIL: ${{ secrets.QA_SUMMIO_EMAIL }}
+          QA_SUMMIO_PASSWORD: ${{ secrets.QA_SUMMIO_PASSWORD }}
           QA_MARKET_OWNER_EMAIL: ${{ secrets.QA_MARKET_OWNER_EMAIL }}
           QA_MARKET_OWNER_PASSWORD: ${{ secrets.QA_MARKET_OWNER_PASSWORD }}
           QA_STAFF_WAITER_EMAIL: ${{ secrets.QA_STAFF_WAITER_EMAIL }}
@@ -402,6 +404,8 @@ jobs:
           RECORD_VIDEO: ${{ inputs.record_video }}
           QA_FOOD_OWNER_EMAIL: ${{ secrets.QA_FOOD_OWNER_EMAIL }}
           QA_FOOD_OWNER_PASSWORD: ${{ secrets.QA_FOOD_OWNER_PASSWORD }}
+          QA_SUMMIO_EMAIL: ${{ secrets.QA_SUMMIO_EMAIL }}
+          QA_SUMMIO_PASSWORD: ${{ secrets.QA_SUMMIO_PASSWORD }}
           QA_MARKET_OWNER_EMAIL: ${{ secrets.QA_MARKET_OWNER_EMAIL }}
           QA_MARKET_OWNER_PASSWORD: ${{ secrets.QA_MARKET_OWNER_PASSWORD }}
           QA_STAFF_WAITER_EMAIL: ${{ secrets.QA_STAFF_WAITER_EMAIL }}
