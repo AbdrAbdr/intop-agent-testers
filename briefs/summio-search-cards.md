@@ -40,4 +40,9 @@ Reading, scrolling, opening screens and going back are always fine.
 5. Tap "Open ›" on one ready summary card: the summary screen must open (do NOT tap Create / Generate). Go back.
 6. Tap the bookmark on one card, check it fills, tap again to undo it.
 
+7. Type "Mysl" slowly so the suggestions list appears under the field. Press the system Back button once
+   (keyboard closes). The suggestions list must disappear and the filter chips and results must be fully visible.
+8. Search "Atomic habits" and look at book cards WITHOUT a ready summary (section for creating a new summary):
+   each must show a cover image or a book icon, never an empty grey tile.
+
 In the report give, for each step: pass / fail, screenshot numbers, and what exactly was wrong.
