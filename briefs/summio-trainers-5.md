@@ -25,6 +25,10 @@ sections first and follow them.
 - Posting, sharing, inviting, rating.
 Playing trainers, choosing difficulty, starting/finishing sessions, opening and closing screens is the job and is fine.
 
+## Budget
+You have about 200 actions. Spend at most 30 on sign-in, pop-ups and onboarding; close any pop-up (streak, comics,
+what's new) at once with its ✕. Most of your actions belong to the trainers.
+
 ## How to reach the trainers
 1. Open the Feed tab (first tab). A ROUND button with a 3D figure floats just above the tab bar on the right
    (accessibility label "Open training" / "Открыть тренировку" or similar). Tap it.
@@ -36,7 +40,9 @@ Playing trainers, choosing difficulty, starting/finishing sessions, opening and 
 
 ## For EACH trainer in your list (screenshot after every action)
 a. Open it. Read the instructions screen. If there is a difficulty choice pick "Easy" / "Лёгкая".
-b. Tap "Start session" / "Начать сессию" (or "Start demo" if that is the only button).
+b. A trainer goes in three stages: "Start demo" / "Начать демо" (watch), then "Practice" / "Практика" (not scored),
+   then the scored session. Go through all three stages, always pressing the main button at the bottom, until the
+   scored session's result screen ("Session complete" / "Сессия завершена"). Do not stop after the demo.
 c. Really play: follow the on-screen task and answer as correctly as you can for at least 3 rounds or until the
    session ends by itself. Take a screenshot of every round.
 d. Look at the result screen (score, time, "Next trainer"). Then go back to the catalog with Close / ✕ / Back.
