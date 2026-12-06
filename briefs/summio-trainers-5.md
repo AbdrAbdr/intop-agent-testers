@@ -32,7 +32,7 @@ Playing trainers, choosing difficulty, starting/finishing sessions, opening and 
    "Skip" / "Пропустить". The trainer home opens full screen: a horizontal map of levels and a "Full catalog" /
    "Весь каталог" button. It closes ONLY with the ✕ in the corner.
 3. Tap "Full catalog" / "Весь каталог". Category chips sit on top; the trainers are listed below. Scroll to find each
-   trainer of your list (names in English / Russian are given; Russian names on Android may differ, use the subtitle).
+   trainer of your list (names in English / Russian are given).
 
 ## For EACH trainer in your list (screenshot after every action)
 a. Open it. Read the instructions screen. If there is a difficulty choice pick "Easy" / "Лёгкая".
