@@ -60,6 +60,11 @@ result numbers that make no sense, a way out that does not work.
 - Knowledge Recall / Вспомни знания
 - Addition Sprint / Сложение
 
+## Speed rule for answers (important)
+Rounds are timed (5–12 s). You are slow, so in a scored round take ONE screenshot to read the task and then tap your
+answer as your very next action, without extra screenshots, element listings or thinking steps in between. If a round
+still ends with "Time's up" / "Время вышло" before your tap, say so, but do not call it an app bug.
+
 ## What was fixed — check each point and say pass / fail with screenshot numbers
 1. Time to answer. In the practice and the scored session you should now have enough time to read and answer
    (at least about 5 seconds per answer, practice much longer). Say if any round still ended before you could answer.
@@ -76,3 +81,9 @@ result numbers that make no sense, a way out that does not work.
 10. On the trainer home map, every node shows its caption "Level N" / "Уровень N" fully, nothing cut at the bottom.
 
 In the report give a short table: point / trainer | pass/fail | screenshots | what was wrong.
+
+11. Feedback wording: a timeout shows "Time's up" / "Время вышло" and never says the answer was counted; a wrong answer
+    shows "Incorrect" / "Неверно". The last round's button reads "See results" / "Смотреть итоги" and opens the results.
+12. Grid trainers (Number Field, Route): after an answer the verdict strip and the main button are visible without scrolling.
+13. Settings: close the trainers, open the profile, tap the gear. Open every settings group one by one (account, reading,
+    notifications, privacy & security, app), screenshot each, go back. The app must not crash. Change nothing.
