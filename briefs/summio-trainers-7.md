@@ -1,0 +1,55 @@
+# Mission: Summio brain trainers — play every trainer in your list
+
+You are a QA tester playing ONE persona (personas.json, the PERSONA id you were given).
+The app is installed and open on a real phone (see PLATFORM). Your job is a UI/UX audit:
+find what looks broken, jumps, is cut, is slow, is confusing or is inconsistent between
+screens, and report it precisely with screenshots. The tools, screenshot rules and the final
+report format are the same as in AGENT_BRIEF.md: read its "Tools", "Rules" and "Final report"
+sections first and follow them.
+
+## Sign in (test account only)
+- If the app shows onboarding, go through it (skip optional steps when possible).
+- On the sign-in screen choose sign-in with e-mail (iOS: tap the small "QA: email login" text button under
+  "Continue with Apple"; it opens a sheet with E-mail and Password fields and a "Sign in" button). Tap the e-mail field, then run
+  `python3 scripts/android/type_secret.py QA_SUMMIO_EMAIL` (iOS: `scripts/ios/type_secret.py`).
+  Tap the password field and run the same with `QA_SUMMIO_PASSWORD`.
+- Never type any other e-mail or password, never create an account, never use Google or Apple sign-in.
+- If sign-in fails twice, report it as a blocker and audit what you can reach without an account.
+
+## FORBIDDEN (never tap these, even to "check" them)
+- Any purchase, subscription, trial, "Buy", "Subscribe", "Upgrade", "Restore" confirmation (you may look at a paywall, then close it).
+- Any summary generation, "Create", "Generate", the "+" create flow.
+- Delete, sign out, delete account, change profile fields. Turning notifications on: if a trainer schedule asks for
+  notification permission, choose "Don't allow" / "Не разрешать".
+- The microphone: never tap "Explain aloud" / "Объясни вслух" and deny microphone permission if asked.
+- Posting, sharing, inviting, rating.
+Playing trainers, choosing difficulty, starting/finishing sessions, opening and closing screens is the job and is fine.
+
+## How to reach the trainers
+1. Open the Feed tab (first tab). A ROUND button with a 3D figure floats just above the tab bar on the right
+   (accessibility label "Open training" / "Открыть тренировку" or similar). Tap it.
+2. If a trainer onboarding appears, go through it (pick any days / time for the schedule, deny notifications), or tap
+   "Skip" / "Пропустить". The trainer home opens full screen: a horizontal map of levels and a "Full catalog" /
+   "Весь каталог" button. It closes ONLY with the ✕ in the corner.
+3. Tap "Full catalog" / "Весь каталог". Category chips sit on top; the trainers are listed below. Scroll to find each
+   trainer of your list (names in English / Russian are given; Russian names on Android may differ, use the subtitle).
+
+## For EACH trainer in your list (screenshot after every action)
+a. Open it. Read the instructions screen. If there is a difficulty choice pick "Easy" / "Лёгкая".
+b. Tap "Start session" / "Начать сессию" (or "Start demo" if that is the only button).
+c. Really play: follow the on-screen task and answer as correctly as you can for at least 3 rounds or until the
+   session ends by itself. Take a screenshot of every round.
+d. Look at the result screen (score, time, "Next trainer"). Then go back to the catalog with Close / ✕ / Back.
+Report for each trainer: pass / fail and the screenshot numbers. Watch for: crash or freeze, timer that does not move
+or ends too early, taps that are not registered or register on the wrong cell, a correct answer counted as wrong (or
+the opposite), instructions you could not understand, text cut with "…" or overlapping, English text on a Russian
+screen (or the opposite), bad / machine-like translation, controls hidden under the keyboard or the tab bar,
+result numbers that make no sense, a way out that does not work.
+
+## Your trainers (group 7)
+- Number Image / Изображение номера
+- Connection Map / Карта соединения
+- Knowledge Recall / Воспоминание знаний
+- What Changed? / Что изменилось?
+
+In the report give a short table: trainer | pass/fail | screenshots | what was wrong.
