@@ -8,7 +8,7 @@ window on a real desktop (OS and screen size are in your task line). Tools, noth
   (the script converts them; do not multiply yourself). Scroll: `python scripts/desktop/scroll.py img X Y down|up [n]`.
   Aim at the centre of a button's label. If a click lands on the wrong element, look at the printed click-space point.
 - `python scripts/desktop/key.py enter tab esc ctrl+a F11 ...` - `python scripts/desktop/type.py "text"` (click the field first)
-Screenshot after EVERY action and look at it before the next. Budget: about 70 actions. Keep notes.md updated after every step.
+Screenshot after EVERY action and look at it before the next. Budget: about 70 actions (this OVERRIDES the 30 in AGENT_BRIEF.md). Keep notes.md updated after every step.
 Write report.md and findings.json NO LATER than action 70: if you are cut off before they exist, the whole run is lost.
 Skip steps rather than skip the report. Write only under `results/<PERSONA>/`. `<PERSONA>` is in your task line (like `linux-dmitri`).
 
@@ -24,7 +24,8 @@ Cash payment, orders, the shift report and the hall plan were checked today: do 
    («Терминал» / «Terminal»). First press «Оплачено картой» WITHOUT typing a code: nothing must be paid and no error must
    appear. Then type a terminal code, e.g. `4821` (keypad or keyboard), and press «Оплачено картой». Expected: the «paid»
    screen, then a new empty sale. Report the exact text if it fails.
-3. Waiter: switch the staff member (the lock or «Сменить» / change user) to a waiter (anyone marked «официант» / waiter), PIN `1234`.
+3. Waiter: switch the staff member (the lock or «Сменить» / change user) to a waiter: «Бехзод» (Behzod) or «Нигора» (Nigora), PIN `1234`.
+   Other demo people have other roles and their own PINs on purpose: do not report their PIN being refused.
    Look at what the waiter sees (there must be no payment). Open a table, add two dishes, send them to the kitchen.
    Open the same table again: the dishes sent must be there. Try to find a way to pay as the waiter: there must be none.
 4. Switch back to the cashier. Open the table the waiter used and look at its order and its actions (do not pay or cancel).
