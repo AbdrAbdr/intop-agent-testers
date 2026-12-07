@@ -31,6 +31,9 @@ on:
       model:
         description: "Model: sonnet (default), haiku (cheapest), opus or a full Claude id"
         default: sonnet
+      max_turns:
+        description: "Agent turn limit per persona (Haiku needs more turns than Sonnet for the same brief)"
+        default: "60"
       llm_base_url:
         description: "Optional Anthropic-compatible API instead of Claude (key in the LLM_API_KEY secret)"
         default: ""
@@ -115,6 +118,7 @@ jobs:
           DEMO: ${{ inputs.demo }}
           BRIEF: ${{ inputs.brief }}
           MODEL: ${{ inputs.model }}
+          MAX_TURNS: ${{ inputs.max_turns }}
           LLM_BASE_URL: ${{ inputs.llm_base_url }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           JAR: intop-pos-desktop-${{ matrix.os }}.jar
