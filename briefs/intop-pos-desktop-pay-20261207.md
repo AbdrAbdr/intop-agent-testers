@@ -3,9 +3,10 @@
 Read AGENT_BRIEF.md first for the report format only: its phone tools do NOT apply here.
 You drive a desktop app, the INTOP POS (cash register + waiter), already running in a
 window on a real desktop (OS and screen size are in your task line). Tools, nothing else:
-- See: `python scripts/desktop/screen.py results/<PERSONA> <NN>` (NN = 01, 02...). Read the PNG,
-  then convert positions with the factor it prints (positions on the image x factor = click coordinates).
-- `python scripts/desktop/click.py X Y [double|right]` - `python scripts/desktop/scroll.py X Y down|up [n]`
+- See: `python scripts/desktop/screen.py results/<PERSONA> <NN>` (NN = 01, 02...). Read the PNG.
+- Click what you see: `python scripts/desktop/click.py img X Y [double|right]` with X Y read ON THE IMAGE
+  (the script converts them; do not multiply yourself). Scroll: `python scripts/desktop/scroll.py img X Y down|up [n]`.
+  Aim at the centre of a button's label. If a click lands on the wrong element, look at the printed click-space point.
 - `python scripts/desktop/key.py enter tab esc ctrl+a F11 ...` - `python scripts/desktop/type.py "text"` (click the field first)
 - `python scripts/desktop/type_secret.py QA_NAME` only if a QA_* login is named in the task (not in demo).
 Screenshot after EVERY action and look at it before the next. Budget: about 70 actions. Keep notes.md updated after every step. Write report.md and findings.json NO LATER than action 70: if you are cut off before they exist, the whole run is lost. Skip steps rather than skip the report.

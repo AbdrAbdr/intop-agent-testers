@@ -6,6 +6,8 @@ import os, sys
 from pathlib import Path
 import mss, psutil, pyautogui
 from PIL import Image
+import tempfile
+FACTOR_FILE = Path(tempfile.gettempdir()) / "intop-desktop-click-factor"
 
 out, nn = Path(sys.argv[1]), sys.argv[2]
 out.mkdir(parents=True, exist_ok=True)
@@ -15,7 +17,8 @@ img = Image.frombytes("RGB", shot.size, shot.bgra, "raw", "BGRX")
 cw, ch = pyautogui.size()           # click space (points on macOS, pixels elsewhere)
 k = cw / min(img.width, 1024)
 img.resize((round(cw / k), round(ch / k))).save(out / f"{nn}.png")
-print(f"screenshot: {out}/{nn}.png (click space {cw}x{ch}; image {round(cw / k)}x{round(ch / k)}: multiply positions read on it by {k:.3f})")
+FACTOR_FILE.write_text(f"{k}")   # click.py img / scroll.py img convert image positions with it
+print(f"screenshot: {out}/{nn}.png (click space {cw}x{ch}; image {round(cw / k)}x{round(ch / k)}: give positions read on it to `click.py img X Y`, or multiply them by {k:.3f} for `click.py X Y`)")
 print(f"mouse at {tuple(pyautogui.position())}")
 pid = Path(os.environ.get("APP_PID_FILE", "results/app.pid"))
 alive = pid.exists() and psutil.pid_exists(int(pid.read_text() or 0))
